@@ -34,9 +34,9 @@ info();
 say "Answer: $max_sum";
 
 
-# time perl 2017_day_24_part_1.pl 2017_day_24_example.txt         # 0.009 seconds
-# Answer: 31
+# time perl 2017_day_24_part_2.pl 2017_day_24_example.txt         # 0.009 seconds
+# Answer: 19
 
-# time perl 2017_day_24_part_1.pl 2017_day_24_input.txt           # 4.79 seconds
-# Answer: 1940
+# time perl 2017_day_24_part_2.pl 2017_day_24_input.txt           # 4.78 seconds
+# Answer: 1928
 
