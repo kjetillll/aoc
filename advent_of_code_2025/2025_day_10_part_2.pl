@@ -18,7 +18,7 @@ for my $line ( 0 .. $#l ){
     say $fh $_ for @lp;
     say $fh $min =~ s/min:/int/r =~ s/ \+/,/gr;
     close($fh);
-    my @bp = qx(lp_solve $file) =~ /^[a-z]\s+(\d+)/mg; #sudo apt install liblpsolve55-dev
+    my @bp = qx(lp_solve $file) =~ /^[a-z]\s+(\d+)/mg;
     my $bp = join" + ", @bp; #button presses
     my $inc = join' + ', map "$bp[$_]*" . keys( %{ $b[$_] } ), 0 .. $#b;
     $ENV{VERBOSE} and say "button presses: $bp = ", eval $bp, "   inc: $inc = ", eval $inc, "   sumj: ", eval join'+', @j;
@@ -27,10 +27,22 @@ for my $line ( 0 .. $#l ){
 say "Button presses: $sum = ", eval $sum;
 say "Answer: ",eval $sum;
 
-# perl 2025_day_10_part_2.pl 2025_day_10_example.txt
-# Button presses:  + 10 + 12 + 11 = 33
-# Answer: 33
+__END__
 
-# perl 2025_day_10_part_2.pl 2025_day_10_input.txt     # 0.236 seconds
-# Button presses:  + 32 + 114 + 89 + 75 + 102 + 55 + 67 + ...  + 155 + 188 = 16474
-# Answer: 16474
+sudo apt install liblpsolve55-dev    # man lp_solve --> "a mixed integer linear programming (MILP) solver"
+https://lpsolve.sourceforge.net/5.5/
+
+Alternativer???:
+* https://jasoncantarella.com/downloads/tsnnls.pdf
+* https://en.wikipedia.org/wiki/Gaussian_elimination #...maybe not
+* https://www.google.com/search?q=NNLS+perl          #...maybe not
+* https://www.google.com/search?q=Math+::+matrix+solve+non+negative+example
+* https://www.google.com/search?q=perl+solve+linear+equations+all+solutions+when+missing
+
+perl 2025_day_10_part_2.pl 2025_day_10_example.txt
+Button presses:  + 10 + 12 + 11 = 33
+Answer: 33
+
+perl 2025_day_10_part_2.pl 2025_day_10_input.txt     # 0.236 seconds
+Button presses:  + 32 + 114 + 89 + 75 + 102 + 55 + 67 + ...  + 155 + 188 = 16474
+Answer: 16474
