@@ -22,4 +22,6 @@ https://adventofcode.com/2024/
 
 https://adventofcode.com/2025/
 
+https://adventofcode.com/2026/
+
 https://en.wikipedia.org/wiki/Algorithm
