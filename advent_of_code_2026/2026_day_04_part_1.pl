@@ -1,18 +1,17 @@
-use v5.10;
 my @barcode = map /^\S+/ ? $& : die, <>;
-say "Answer: ", eval join '+', map minin($_), @barcode;
+printf "Answer: %d\n", eval join '+', map minin($_), @barcode;
+
 
 sub minin {
-    my $barcode = shift;
+    my @barcode = split//,shift;
     M:
-    for my $m ( 1 .. length $barcode ){
+    for my $m ( 1 .. @barcode ){
         my @mustbe;
-        for my $pos ( 0 .. length($barcode)-1){
-            my $char = substr $barcode, $pos, 1;
-            next if $char eq '?';
+        for my $pos ( 0 .. $#barcode ){
+            next if $barcode[$pos] eq '?';
             my $i = $pos % $m;
-            next M if $mustbe[$i] and $mustbe[$i] ne $char;
-            $mustbe[$i] = $char;
+            next M if $mustbe[$i] and $mustbe[$i] ne $barcode[$pos];
+            $mustbe[$i] = $barcode[$pos];
         }
         return $m
     }
