@@ -1,48 +1,55 @@
 use v5.10; use strict; use warnings;
+
 my($str, $start, $pwlen) = "@{[<>]}" =~ /:\s+(\w+)/g;
 
-sub trinum{my$n=pop;($n**2-$n)/2}  # triangular numbers: 1   1+2   1+2+3   1+2+3+4   1+2+3+4+5
-sub inv_trinum{my($a,$b,$c)=(.5,-.5,pop()); (-$b-sqrt($b**2+4*$a*$c))/(2*$a)} #inverse trinum, solves quadratic (second-degree) polynomial equation
+sub     trinum { my $n = pop; $n ** 2 / 2 - $n / 2 } # triangular numbers: 1   1+2   1+2+3   1+2+3+4   1+2+3+4+5
+sub inv_trinum { .5 - sqrt .5 ** 2 + 2 * pop       } # inverse trinum, solves quadratic (second-degree) polynomial equation, a=.5  b=-.5  c=param
 
 my $strlen = length $str;
 
 sub extra_char_no {
     my $p = shift;
     $p < 0
-    ? substr($str, $p + $strlen,1)       # before first (0th) extra char -> pick char from input string
-    : extra_char_no( $p + cpj($p,0) )    # else recurse back, jump cpj back, cpj is negative
+    ? substr($str, $p + $strlen, 1)               # before first (0th) extra char -> pick char from input string
+    : extra_char_no( $p + copy_from_jump($p, 0) ) # else recurse back, jump cpj back, cpj is negative
 }
 
-sub cpj {
+sub copy_from_jump { #cpj
     my $c = shift;
     my $vb = shift;
     my $n = inv_trinum($c);
     my $in = -int$n;
-    my $cp =  1-$strlen-trinum($in-1);
-    my $j = $c - (($in**2-$in)/2+$in);
-    my $cpj = $cp-2*$j;
+    my $cp =  1 - $strlen - trinum($in-1);
+    my $j = $c - ( ( $in ** 2 - $in ) / 2 + $in );
+    my $cpj = $cp - 2 * $j;
     printf "   c: %d   n: %.7f   in: %d   cp: %d   j: %s   cpj: %s\n", $c, $n, $in, $cp, $j, $cpj if $vb;
-    #print "cpj: $cpj   " if!$vb;
     $cpj
 }
 
 $start += 100000000000000;
 
 if( $ENV{VERBOSE} ){
-    for(0..60){ cpj($_, 'vb') }
-    print "$str";
-    for(0..65){
-        print extra_char_no($_)
-    }
-    print"\n";
-    print "abcdeacbedccaedebcaecdebcaaccdebcdeaccdebbedeaccdeacbedeaccdceacbedeacc\n";
-    print "str: $str   strlen: $strlen   start: $start   pwlen: $pwlen\n";
+    for(0..60){ copy_from_jump($_, 'vb') }
+    for(0..65){ print extra_char_no($_) } print "\n";
+    say "abcdeacbedccaedebcaecdebcaaccdebcdeaccdebbedeaccdeacbedeaccdceacbedeacc";
+    say "str: $str   strlen: $strlen   start: $start   pwlen: $pwlen";
 }
 
-printf "Answer: %s\n", join'', map extra_char_no($_ - $strlen), $start-1 .. $start-2 + $pwlen;
+printf "Answer: %s\n", join '', map extra_char_no($_ - $strlen), $start-1 .. $start-2 + $pwlen;
 
 # time perl 2026_day_08_part_2.pl  2026_day_08_input.txt    # 0.007 seconds
 # Answer: kfpvdhtpvkbdhtfp
+
+
+
+
+
+
+
+
+
+
+
 
 __END__
 
